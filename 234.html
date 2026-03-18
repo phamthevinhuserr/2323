@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Quiz Công Nghệ 12 - GHKII (Bản Chuẩn Nhất)</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --btn-bg: #2d2d2d;
+            --btn-hover: #3d3d3d;
+            --correct-bg: #1b5e20;
+            --correct-border: #4caf50;
+            --wrong-bg: #b71c1c;
+            --wrong-border: #f44336;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--container-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4caf50;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #ff9800;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #555;
+            padding-bottom: 10px;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #252525;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .question-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            white-space: pre-line;
+            color: #fff;
+        }
+
+        .context-box {
+            background-color: #1a1a1a;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            font-size: 0.95em;
+            color: #ccc;
+            white-space: pre-line;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: var(--btn-bg);
+            color: var(--text-color);
+            border: 1px solid #444;
+            padding: 12px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1em;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: var(--btn-hover);
+            border-color: #777;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: white;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: white;
+        }
+
+        /* Styles cho phần Đúng/Sai */
+        .statement-block {
+            margin-bottom: 15px;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            border: 1px solid #333;
+        }
+        
+        .statement-text {
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .tf-btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tf-btn {
+            text-align: center;
+            padding: 8px 20px;
+            flex: 0 1 auto;
+            min-width: 80px;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            font-style: italic;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>BÀI KIỂM TRA ĐỀ CƯƠNG GHKII<br>MÔN CÔNG NGHỆ 12</h1>
+    <div id="quiz-content"></div>
+</div>
+
+<script>
+    // PHẦN 1: TRẮC NGHIỆM NHIỀU LỰA CHỌN
+    const questionsPart1 = [
+        { q: "Câu 1. Giống thuỷ sản là loài", options: ["A. động vật sống trong môi trường nước, dùng để sản xuất giống, làm giống cho nuôi trồng thuỷ sản.", "B. thực vật thủy sinh, thực vật phù du dùng để sản xuất giống, làm giống cho nuôi trồng thuỷ sản.", "C. động vật nguyên sinh, rong, tảo dùng để sản xuất giống, làm giống cho nuôi trồng thuỷ sản.", "D. động vật thuỷ sản, rong, tảo dùng để sản xuất giống, làm giống cho nuôi trồng thuỷ sản."], ans: 3 },
+        { q: "Câu 2. Giống trong nuôi thuỷ sản quyết định", options: ["A. phương pháp cho ăn.", "B. việc lựa chọn giới tính trong quá trình nuôi.", "C. mức độ đầu tư, quy mô nuôi.", "D. năng suất và chất lượng sản phẩm thuỷ sản."], ans: 3 },
+        { q: "Câu 3. Con giống thuỷ sản trước khi lưu hành trên thị trường phải đáp ứng các yêu cầu như sau:\n(1) Thuộc danh mục loài thuỷ sản được phép kinh doanh tại Việt Nam.\n(2) Được công bố tiêu chuẩn áp dụng và công bố hợp quy theo quy định.\n(3) Các cá thể của cùng một giống thường luôn có ngoại hình, thể chất, sức sinh sản giống nhau.\n(4) Có chất lượng phù hợp tiêu chuẩn công bố áp dụng.\n(5) Được kiểm dịch theo quy định của pháp luật.\nCác nhận định đúng là:", options: ["A. (1), (2), (4), (5).", "B. (1), (3), (4), (5).", "C. (2), (3), (4), (5).", "D. (1), (2), (3), (5)."], ans: 0 },
+        { q: "Câu 4. Đặc điểm sinh sản của cá là", options: ["A. phần lớn cá đẻ trứng, thụ tinh ngoài ở môi trường nước.", "B. các loài cá khác nhau thì có tuổi thành thục sinh dục giống nhau.", "C. trong tự nhiên, đa số các loài cá nước ta sinh sản quanh năm.", "D. cá con sinh ra từ một cá mẹ thường có cùng giới tính."], ans: 0 },
+        { q: "Câu 5. Tuổi thành thục sinh dục của tôm được xác định dựa vào đặc điểm nào sau đây?", options: ["A. Màu sắc của cơ thể tôm.", "B. Sức sinh sản của tôm.", "C. Số lượng trứng của tôm.", "D. Khối lượng cơ thể của tôm."], ans: 3 },
+        { q: "Câu 6. Nhận định nào sau đây không đúng khi nói về tuổi thành thục sinh dục của cá?", options: ["A. Tuổi thành thục sinh dục là tuổi nhỏ nhất trong đời (lần đầu tiên) cá có sản phẩm sinh dục thành thục.", "B. Các loài cá khác nhau có tuổi thành thục sinh dục giống nhau.", "C. Trong cùng một loài, tuổi thành thục sinh dục của con đực cũng có thể khác con cái.", "D. Cá được nuôi dưỡng tốt, nuôi trong vùng nước ấm có thể thành thục sớm hơn."], ans: 3 },
+        { q: "Câu 7. Đặc điểm sinh sản của tôm là", options: ["A. tuổi thành thục của hầu hết các loài tôm là khoảng 6 tháng tuổi.", "B. tôm đực luôn thành thục sinh dục trước tôm cái.", "C. tôm đực làm nhiệm vụ ấp trứng và nuôi con.", "D. tôm sinh sản bằng hình thức giao vĩ và đẻ trứng."], ans: 3 },
+        { q: "Câu 8. Quá trình sinh sản của đa số các loài cá trong ao nuôi chịu ảnh hưởng của các yếu tố môi trường sinh thái, có thể dùng biện pháp nào để giúp trứng cá sau khi được đẻ ra môi trường hạn chế thất thoát?", options: ["A. quạt nước tạo dòng chảy mạnh hơn.", "B. thả thực vật thủy sinh với mức độ phù hợp.", "C. đặt nhiều màng vải mỏng trong ao.", "D. tạo bãi đẻ bằng đá dưới đáy ao."], ans: 1 },
+        { q: "Câu 9. Dựa vào đặc điểm dinh dưỡng và kích thước của cá có thể phân chia các giai đoạn ương nuôi cá giống là", options: ["A. Cá bột -> Cá hương -> Cá giống.", "B. Cá hương -> Cá giống -> Cá bột.", "C. Cá bột -> Cá hương -> Cá giống. (Lặp lại)", "D. Cá hương -> Cá bột -> Cá giống."], ans: 0 },
+        { q: "Câu 10. Vị trí đặt lồng nuôi cá rô phi trên sông cần thoáng gió, có mặt nước rộng và tốc độ dòng chảy phù hợp khoảng", options: ["A. 0,2 - 0,3 m/s.", "B. 2 - 3 m/s.", "C. 20 - 30 m/s.", "D. 10 - 30 m/s."], ans: 0 },
+        { q: "Câu 11. Theo tiêu chuẩn VietGAP, trong quản lí và chăm sóc", options: ["A. cho ăn vào chiều mát hoặc sáng sớm, lượng thức ăn và cách ăn phù hợp.", "B. thức ăn bị nấm mốc có thể rửa sạch và sấy khô rồi dùng tiếp.", "C. sử dụng thức ăn giống nhau cho tất cả các giai đoạn phát triển của động vật thuỷ sản.", "D. sử dụng hormone tăng trưởng để động vật thuỷ sản lớn nhanh hơn."], ans: 0 },
+        { q: "Câu 12. Lí do nào không phù hợp để giải thích cho việc nuôi trồng thủy sản theo tiêu chuẩn VietGAP không gây ô nhiễm môi trường?", options: ["A. VietGAP giúp kiểm soát nguồn gốc con giống, kiểm soát lượng thức ăn phù hợp, giảm thiểu thức ăn dư thừa.", "B. VietGAP chỉ cho phép sử dụng hóa chất và thuốc thú y khi thật sự cần thiết.", "C. VietGAP yêu cầu xây dựng hệ thống xử lí chất thải hợp lí.", "D. VietGAP cho phép sử dụng hóa chất và thuốc thú y bất kể khi nào bùng dịch bệnh."], ans: 3 },
+        { q: "Câu 13. Khi chuẩn bị bể ương tôm giống cần dùng biện pháp gì để đảm bảo điều kiện an toàn cho thủy sản?", options: ["A. Bể được vệ sinh sạch sẽ, khử trùng bằng chlorine hoặc iodine và rửa lại bằng nước sạch.", "B. Bể được vệ sinh sạch sẽ, không cần lót bạt, rửa kĩ bằng nước sạch.", "C. Dùng chất hóa học để khử trùng và không cần tráng lại bằng nước sạch.", "D. Bắt buộc phải dùng bể nuôi xi măng, bơm nước và xả sạch nhiều lần."], ans: 0 },
+        { q: "Câu 14. Phương pháp cho thủy sản ăn hormone estrogen hoặc testosterone bằng cách trộn vào thức ăn là ứng dụng của công nghệ nào trong nhân giống thủy sản?", options: ["A. Chỉ thị phân tử", "B. Sử dụng chất kích thích sinh sản", "C. Điều khiển giới tính", "D. Bảo quản lạnh tinh trùng"], ans: 2 },
+        { q: "Câu 15. Lợi ích của nuôi thuỷ sản theo tiêu chuẩn VietGAP đối với người lao động là:", options: ["A. giảm vốn, chất lượng sản phẩm ổn định, tạo dựng được nhiều mối quan hệ tốt.", "B. làm việc trong môi trường an toàn đảm bảo vệ sinh, nâng cao kĩ năng lao động.", "C. biết rõ nguồn gốc thực phẩm, công bằng trong việc lựa chọn thực phẩm an toàn.", "D. có nguồn nguyên liệu đảm bảo, giảm chi phí kiểm tra, có cơ hội xuất khẩu."], ans: 1 },
+        { q: "Câu 16. Chỉ thị phân tử được ứng dụng trong chọn giống thủy sản có nhược điểm là", options: ["A. cần yêu cầu cao về kĩ thuật và trang thiết bị.", "B. rút ngắn thời gian chọn giống, tiết kiệm chi phí.", "C. có thể chọn lọc ngay ở giai đoạn còn non.", "D. cho kết quả chính xác hơn phương pháp chọn giống truyền thống."], ans: 0 },
+        { q: "Câu 17. Nội dung nào sau đây không đúng về việc sử dụng các chất kích thích sinh sản trong nhân giống cá?", options: ["A. Chỉ được tiêm hormone có nguồn gốc từ động vật, không thể sử dụng hormone tổng hợp.", "B. Tiêm cho cá ở giai đoạn đã phát triển tuyến sinh dục sẽ kích thích sự thành thục.", "C. Giúp sản xuất cá giống trên quy mô lớn và chủ động.", "D. Tùy vào loài cá mà tiêm đơn lẻ hoặc kết hợp chúng với nhau."], ans: 0 },
+        { q: "Câu 18. Thành phần cơ bản của hệ thống nuôi thuỷ sản tuần hoàn gồm các loại bể theo thứ tự nào sau đây?", options: ["A. Bể nuôi → Bể chứa nước thải → Bể lọc sinh học → Bể lọc cơ học → Bể chứa nước sạch.", "B. Bể nuôi → Bể lọc sinh học → Bể chứa nước thải → Bể lọc cơ học → Bể chứa nước sạch.", "C. Bể nuôi → Bể lọc cơ học → Bể chứa nước thải → Bể lọc sinh học → Bể chứa nước sạch.", "D. Bể nuôi → Bể chứa nước sạch → Bể lọc cơ học → Bể chứa nước thái → Bể lọc sinh học."], ans: 2 },
+        { q: "Câu 19. Trong quá trình chế biến thức ăn công nghiệp cho tôm quy mô lớn. Hoạt động nào sau đây giúp tối ưu hóa dinh dưỡng và đảm bảo độ bền của viên thức ăn?", options: ["A. Xay nhuyễn nguyên liệu và trộn đều các thành phần, sấy khô.", "B. Sấy khô nguyên liệu ở nhiệt độ cao ngay sau khi xay.", "C. Thêm nước vào nguyên liệu trước khi trộn để tạo độ ẩm.", "D. Đóng gói thức ăn ngay sau khi trộn mà không qua sấy khô."], ans: 0 },
+        { q: "Câu 20. Trong quá trình chế biến cá tạp xay làm thức ăn, cần lưu ý điều gì để nâng cao hiệu quả sử dụng thức ăn?", options: ["A. Băm nhỏ cá.", "B. Bổ sung chất bám dính.", "C. Lựa chọn phần thịt cá.", "D. Cắt cá tạp thành khúc to."], ans: 0 }, 
+        { q: "Câu 21. Biện pháp nào sau đây phù hợp nhất cho việc bảo quản thức ăn tươi sống?", options: ["A. Bỏ vào bao kín, để nơi khô ráo, thoáng mát.", "B. Bảo quản trong tủ lạnh, nhiệt độ từ 4°C - 8°C.", "C. Giữ cho thức ăn sống và nuôi trong bể, trồng cỏ trong vườn.", "D. Ướp muối thức ăn từ động vật, phơi khô các loại cỏ."], ans: 2 }, // Đã sửa lại thành C
+        { q: "Câu 22. Đối với các loại thức ăn giàu năng lượng cho thủy sản như khoai, sắn... Các nông hộ nên bảo quản như thế nào để được lâu?", options: ["A. Xay mịn, bỏ vào bao kín, đặt trong kho.", "B. Cắt thành dạng miếng, phơi khô.", "C. Để nguyên củ, phơi khô.", "D. Cắt khúc, phơi khô."], ans: 1 },
+        { q: "Câu 23. Sắp xếp thứ tự các bước chế biến thức ăn giàu lysine từ phế phụ phẩm cá tra:\n(1) Thủy phân\n(2) Ép viên, sấy khô\n(3) Xử lí nguyên liệu\n(4) Làm nhỏ nguyên liệu\n(5) Đóng bao", options: ["A. (3) - (4) - (1) - (2) - (5)", "B. (3) - (2) - (1) - (4) - (5)", "C. (4)- (1) - (5) - (2) - (3)", "D. (2) - (5) - (1) - (3) - (4)"], ans: 0 },
+        { q: "Câu 24. Sắp xếp thứ tự các bước lên men khô đậu nành:\n(1) Đánh giá chế phẩm\n(2) Làm khô, đóng gói\n(3) Lên men\n(4) Nhân sinh khối VSV có lợi\n(5) Phối trộn", options: ["A. (4) - (5) - (3) - (1) - (2)", "B. (3) - (2) - (1) - (4) - (5)", "C. (4)- (1) - (5) - (2) - (3)", "D. (2) - (5) - (1) - (3) - (4)"], ans: 0 },
+        { q: "Câu 25. Nhận định nào không đúng khi nói về vai trò của giống trong nuôi thuỷ sản?", options: ["A. Trong cùng một điều kiện nuôi, các giống khác nhau sẽ cho năng suất và hiệu quả kinh tế khác nhau.", "B. Trong cùng một điều kiện nuôi, các giống khác nhau sẽ cho năng suất và hiệu quả kinh tế giống nhau.", "C. Mỗi loài, giống thuỷ sản khác nhau có chất lượng sản phẩm khác nhau.", "D. Cần làm tốt công việc chọn lọc và nhân giống để tạo ra các giống thuỷ sản có năng suất và chất lượng."], ans: 1 },
+        { q: "Câu 26. Nhận định nào sau đây không đúng khi nói về đặc điểm sinh sản của cá?", options: ["A. Phần lớn cá đẻ trứng, thụ tinh ngoài ở môi trường nước.", "B. Các loài cá khác nhau thì có tuổi thành thục sinh dục giống nhau.", "C. Trong tự nhiên, đa số các loài cá nước ta sinh sản theo mùa.", "D. So với động vật có xương sống khác thì cá có sức sinh sản cao nhất."], ans: 1 },
+        { q: "Câu 27. Tuổi thành thục sinh dục của cá rô phi là khoảng", options: ["A. 6 tháng tuổi.", "B. 12 tháng tuổi.", "C. 24 tháng tuổi.", "D. 36 tháng tuổi."], ans: 0 },
+        { q: "Câu 28. Ý nghĩa của công nghệ Biofloc trong nuôi trồng thuỷ sản:\n(1) Cải thiện chất lượng nước.\n(2) Cung cấp thức ăn cho con giống nuôi.\n(3) Hạn chế sự phát triển của các tác nhân gây bệnh.\n(4) Tăng năng suất nuôi trồng.\n(5) Bảo vệ môi trường.\nSố đáp án đúng là:", options: ["A. 3.", "B. 4.", "C. 5.", "D. 2."], ans: 2 },
+        { q: "Câu 29. Phương thức sinh sản của hầu hết các loài cá là", options: ["A. cá đẻ con, thụ tinh ngoài.", "B. cá đẻ trứng, thụ tinh trong.", "C. cá đẻ trứng, thụ tinh ngoài.", "D. cá đẻ con, thụ tinh trong."], ans: 2 },
+        { q: "Câu 30. Mục đích của việc ứng dụng công nghệ sinh học trong bảo quản và chế biến thức ăn thủy sản là", options: ["A. kiểm soát môi trường nuôi thủy sản.", "B. giúp nâng cao chất lượng thức ăn và hiệu quả sử dụng nguồn nguyên liệu.", "C. tăng sức đề kháng cho động vật thủy sản.", "D. chẩn đoán và phát hiện nhanh một số loại bệnh trên thủy sản."], ans: 1 },
+        { q: "Câu 31. Số lượng phao phù hợp để nâng đỡ cho mỗi ô lồng là:", options: ["A. từ 5 đến 10 phao.", "B. từ 8 đến 12 phao.", "C. từ 1 đến 2 phao.", "D. từ 20 đến 30 phao"], ans: 1 },
+        { q: "Câu 32. Tập tính di cư để sinh sản thường bắt gặp ở các loài cá nào sau đây", options: ["A. Cá chép, cá tra.", "B. Cá trôi, cá tra.", "C. Cá tra, cá song.", "D. Cá song, cá rô phi."], ans: 2 }, 
+        { q: "Câu 33. Tại sao trong quá trình lớn lên, ấu trùng tôm phải lột xác nhiều lần?", options: ["A. Vì lớp vỏ mất dần canxi, không còn khả năng bảo vệ.", "B. Vì chất kitin được tôm tiết ra phía ngoài liên tục.", "C. Vì lớp vỏ cứng rắn cản trở sự lớn lên của tôm.", "D. Vì sắc tố vỏ ở tôm bị phai."], ans: 2 },
+        { q: "Câu 34. Trong chuyển đổi giới tính cá rô phi, hormone nào sau đây được sử dụng phổ biến nhất để tạo cá rô phi đơn tính đực?", options: ["A. 17α-methyl testosterone.", "B. Estrogen.", "C. Testosterone.", "D. HCG."], ans: 0 },
+        { q: "Câu 35. Không nên áp dụng phương pháp nào trong bảo quản thức ăn thủy sản tươi sống tại gia đình?", options: ["A. Bảo quản bằng đá lạnh.", "B. Bảo quản trong tủ mát.", "C. Bảo quản trong kho silo.", "D. Bảo quản bằng muối."], ans: 2 }, 
+        { q: "Câu 36. Để bảo quản dài hạn tinh trùng động vật thủy sản, người ta thường sử dụng hợp chất nào sau đây?", options: ["A. Nitrogen lỏng.", "B. Hydrogen.", "C. Oxygen.", "D. Helium."], ans: 0 },
+        { q: "Câu 37. Trong các loại thức ăn sau đây, loại nào không phù hợp làm thức ăn cho tôm giống trong giai đoạn Nauplius và Zoea?", options: ["A. Tảo tươi.", "B. Ấu trùng Artemia.", "C. Thức ăn công nghiệp.", "D. Tảo khô."], ans: 2 },
+        { q: "Câu 38. Thành phần dinh dưỡng của hầu hết các nhóm thức ăn thủy sản là", options: ["A. nước, protein, lipid, carbohydrate, vitamin và khoáng chất.", "B. nước, protein, lipid, khoáng vi lượng.", "C. nước, lipid, khoáng đa lượng.", "D. nước, carbohydrate, lipid, vitamin."], ans: 0 },
+        { q: "Câu 39. Phát biểu nào sau đây không đúng khi nói về vai trò của các nhóm thức ăn thuỷ sản?", options: ["A. Mỗi nhóm thức ăn có vai trò khác nhau.", "B. Mỗi loài thuỷ sản thường chỉ ăn được một số loại thức ăn phù hợp.", "C. Căn cứ vào vai trò để xây dựng khẩu phần ăn phù hợp cho từng loài, từng giai đoạn.", "D. Mỗi giai đoạn sinh trưởng và phát triển của thuỷ sản đều sử dụng các nhóm thức ăn giống nhau."], ans: 3 },
+        { q: "Câu 40. Thức ăn hỗn hợp được sản xuất bằng quy trình công nghệ cao, có thành phần dinh dưỡng cân đối được gọi là:", options: ["A. thức ăn công nghiệp.", "B. thức ăn tự nhiên.", "C. thức ăn giàu protein.", "D. thức ăn tươi sống."], ans: 0 },
+        { q: "Câu 41. Vai trò của nhóm thức ăn tươi sống đối với động vật thuỷ sản là", options: ["A. làm gia tăng giá trị dinh dưỡng, giúp tiêu hoá, hấp thu chất dinh dưỡng tốt hơn.", "B. là nguồn cung cấp dinh dưỡng có hàm lượng protein cao.", "C. là nhóm cung cấp nguồn năng lượng chủ yếu.", "D. chứa đầy đủ các chất dinh dưỡng như protein, lipid, carbohydrate..."], ans: 1 }, 
+        { q: "Câu 42. Một số nguyên liệu cung cấp protein cho sản xuất thức ăn thuỷ sản là", options: ["A. bột cá, bột đầu tôm, bột thịt.", "B. bột cá, cỏ, Artemia.", "C. ngũ cốc, dầu đậu tương.", "D. cá tạp, sinh vật phù du, tảo."], ans: 0 },
+        { q: "Câu 43. Ghép phân loại thức ăn:\n1. Chất bổ sung - a. Cám cá\n2. Thức ăn hỗn hợp - b. Khoáng chất\n3. Nguyên liệu - c. Giun đất, giun chỉ\n4. Thức ăn tươi sống - d. Cám gạo", options: ["A. 1-c, 2-a, 3-d, 4-b.", "B. 1-b, 2-d, 3-a, 4-c.", "C. 1-b, 2-a, 3-d, 4-c.", "D. 1-b, 2-c, 3-d, 4-a."], ans: 2 },
+        { q: "Câu 44. Cỏ tươi, cá tạp, giun quế có thể bảo quản được 3 – 5 ngày trong điều kiện nhiệt độ nào?", options: ["A. Nhiệt độ từ 4 °C đến 8°C.", "B. Nhiệt độ từ 15 °C đến 20 °C.", "C. Nhiệt độ từ –20 °C đến 0 °C.", "D. Nhiệt độ từ 20 °C đến 30 °C."], ans: 0 },
+        { q: "Câu 45. Các loại chất bổ sung vào thức ăn thuỷ sản nếu được bảo quản tốt có thể lưu giữ đến", options: ["A. khoảng 6 tháng.", "B. khoảng 2 năm.", "C. khoảng 6 tuần.", "D. khoảng 2 tháng."], ans: 1 },
+        { q: "Câu 46. Phát biểu không đúng khi nói về bảo quản nguyên liệu dùng làm thức ăn?", options: ["A. Nhóm nguyên liệu protein dễ hút ẩm nên cần sấy khô, bọc kín.", "B. Nhóm cung cấp năng lượng nên bảo quản dạng hạt/miếng sẽ lâu hơn bột.", "C. Tuỳ theo đặc tính nguyên liệu để có phương pháp bảo quản thích hợp.", "D. Nhiệt độ và thời gian bảo quản tất cả các loại nguyên liệu đều giống nhau."], ans: 3 },
+        { q: "Câu 47. Thức ăn thuỷ sản được chế biến bằng phương pháp thủ công có đặc điểm", options: ["A. thành phần dinh dưỡng không cân đối, thời gian bảo quản ngắn.", "B. thành phần dinh dưỡng không cân đối, thời gian bảo quản dài.", "C. thành phần dinh dưỡng đầy đủ, thời gian bảo quản ngắn.", "D. thành phần dinh dưỡng đầy đủ, thời gian bảo quản dài."], ans: 0 },
+        { q: "Câu 48. Ví dụ nào sau đây mô tả đúng về phương pháp chế biến thức ăn công nghiệp cho thuỷ sản?", options: ["A. Rửa sạch, băm nhỏ cỏ, rau xanh.", "B. Xay cá tạp làm thức ăn.", "C. Nghiền sắn, ngô dạng bột cho cá ăn.", "D. Các nguyên liệu khô, chất phụ gia và nước được phối trộn rồi ép viên, sấy khô."], ans: 3 },
+        { q: "Câu 49. Nhược điểm của thức ăn hỗn hợp dạng viên khô là gì?", options: ["A. Không bảo quản được lâu.", "B. Dễ bị nhiễm vi sinh vật gây hại.", "C. Khó sử dụng với máy cho ăn tự động.", "D. Giá thành cao."], ans: 3 },
+        { q: "Câu 50. Hoạt động phân giải các chất độc trong nước (H2S, NO2, NH3...) diễn ra trong loại bể nào của hệ thống nuôi thuỷ sản tuần hoàn?", options: ["A. Bể chứa nước thải.", "B. Bể lọc sinh học.", "C. Bể lọc cơ học.", "D. Bể chứa nước sạch."], ans: 1 }
+    ];
+
+    // PHẦN 2: TRẮC NGHIỆM ĐÚNG/SAI GỘP CHUNG BỐI CẢNH
+    // index 0 là Đúng, index 1 là Sai
+    const questionsPart2 = [
+        {
+            title: "Câu 1. Cho bảng tỉ lệ thành phần dinh dưỡng trong thức ăn của một số loài thủy sản nuôi:",
+            context: "• Cá quả: Protein 40%, Lipid 5%, Xơ 6%\n• Cá rô phi giống: Protein 35%, Lipid 5%, Xơ 6%\n• Cá rô phi thương phẩm: Protein 30%, Lipid 6%, Xơ 7%\n• Tôm thẻ chân trắng: Protein 40%, Lipid 5%, Xơ 4%\n• Cá chim vây vàng: Protein 43-46%, Lipid 9-10%, Xơ 3%",
+            statements: [
+                { text: "a) Các loài thủy sản khác nhau thì có tỉ lệ thành phần dinh dưỡng trong thức ăn khác nhau.", ans: 0 },
+                { text: "b) Tỉ lệ lipid trong thức ăn của cá chim vây vàng là cao nhất nhưng các loại thức ăn chứa lipid thường khó bảo quản.", ans: 0 }, 
+                { text: "c) Để tăng hàm lượng protein trong thức ăn của cá rô phi giống cần bổ sung nhiều cỏ được băm nhỏ.", ans: 1 },
+                { text: "d) Các hộ gia đình có thể bảo quản thức ăn có hàm lượng chất xơ thô ở nhiệt độ lạnh đông (<-180C).", ans: 1 }
+            ]
+        },
+        {
+            title: "Câu 2. Phương pháp chế biến và bảo quản thức ăn cho cá ở quy mô nhỏ",
+            context: "Thường bao gồm việc xay nhuyễn nguyên liệu như ngũ cốc, cá tạp và các chất phụ gia, sau đó sấy khô để loại bỏ độ ẩm, giúp thức ăn giữ được lâu hơn.\nSau khi sấy khô, thức ăn nên được lưu trữ trong các túi ni lông kín và bảo quản ở nơi khô ráo, thoáng mát để tránh bị ẩm mốc.\nViệc này không chỉ bảo đảm chất lượng thức ăn mà còn đảm bảo dinh dưỡng cho cá.",
+            statements: [
+                { text: "a) Sấy khô thức ăn trước khi lưu trữ giúp bảo quản thức ăn lâu hơn và giữ nguyên giá trị dinh dưỡng.", ans: 0 },
+                { text: "b) Để thức ăn sau khi xay nhuyễn ở nhiệt độ phòng mà không cần sấy khô vẫn đảm bảo được thời gian bảo quản lâu dài.", ans: 1 },
+                { text: "c) Việc mô tả rõ ràng quy trình bảo quản thức ăn cho cá giúp người nuôi hiểu rõ hơn về cách thực hiện.", ans: 0 },
+                { text: "d) Đánh giá chất lượng thức ăn chỉ cần dựa trên cảm quan mà không cần xem xét điều kiện bảo quản.", ans: 1 }
+            ]
+        },
+        {
+            title: "Câu 3. Sau khi học xong bài “Thức ăn thủy sản”",
+            context: "Giáo viên giao cho học sinh thực hành dự án “Tìm hiểu một số loại thức ăn thủy sản”, nhóm học sinh khi báo cáo dự án và đưa ra một số câu hỏi thảo luận:",
+            statements: [
+                { text: "a) Thức ăn tươi sống là loại thức ăn có hàm lượng protein cao nên phù hợp nhất cho TẤT CẢ các loài động vật thủy sản.", ans: 1 },
+                { text: "b) Cần xây dựng khẩu phần ăn phù hợp cho từng loài, từng giai đoạn sinh trưởng nhằm đảm bảo hiệu quả nuôi.", ans: 0 },
+                { text: "c) Thức ăn hỗn hợp dạng viên chìm phù hợp cho tôm, giáp xác và dạng viên nổi phù hợp cho cá.", ans: 0 },
+                { text: "d) Cá tạp dễ tìm, giá thành thấp nhưng sử dụng làm thức ăn cần lưu ý kiểm soát chất lượng nước.", ans: 0 }
+            ]
+        },
+        {
+            title: "Câu 4. Về vấn đề bảo quản thức ăn thủy sản",
+            context: "Thức ăn thủy sản thường có hàm lượng protein cao nên rất dễ bị vi sinh vật gây hại. Vì vậy con người đã bổ sung enzyme và chế phẩm vi sinh để ức chế nấm mốc, vi khuẩn, kéo dài thời gian bảo quản.\nVí dụ: Enzyme protease (phá vỡ chuỗi protein dài thành ngắn, tăng hấp thu, cạnh tranh với vi khuẩn có hại).",
+            statements: [
+                { text: "a) Một số loại enzyme và chế phẩm vi sinh có khả năng ức chế nấm mốc, vi khuẩn gây hại cho thức ăn giàu protein.", ans: 0 },
+                { text: "b) Các thức ăn giàu protein thường bảo quản ở nhiệt độ thấp là điều kiện thuận lợi cho vi khuẩn yếm khí gây hại.", ans: 0 },
+                { text: "c) Phổ biến cho người dân việc sử dụng lưu huỳnh để bảo quản thức ăn giàu protein cho thủy sản.", ans: 1 },
+                { text: "d) Đối với các thức ăn như bột thịt, bột cá, bột máu nên sử dụng enzyme protease.", ans: 0 }
+            ]
+        },
+        {
+            title: "Câu 5. Trong tiết học thảo luận về kĩ thuật nuôi tôm thẻ chân trắng trong ao.",
+            context: "Có một số ý kiến được đưa ra như sau:",
+            statements: [
+                { text: "a) Khi nuôi tôm thẻ chân trắng trong ao, chỉ cần thay nước một lần duy nhất trong suốt vụ nuôi.", ans: 1 },
+                { text: "b) Việc cung cấp thức ăn cho tôm thẻ chân trắng phải được kiểm soát chặt chẽ, tránh dư thừa hoặc thiếu hụt.", ans: 0 },
+                { text: "c) Nếu tôm thẻ nhiễm bệnh, việc tăng cường lượng thức ăn sẽ giúp tôm phục hồi sức khỏe nhanh chóng.", ans: 1 },
+                { text: "d) Sử dụng hệ thống tuần hoàn nước giúp giảm thiểu việc thay nước thường xuyên và bảo vệ môi trường.", ans: 0 }
+            ]
+        },
+        {
+            title: "Câu 6. Khi thảo luận về quy trình nuôi thủy sản theo tiêu chuẩn VietGAP.",
+            context: "Một nhóm học sinh đưa ra các nhận định sau:",
+            statements: [
+                { text: "a) Yêu cầu người nuôi phải tuân thủ các quy định về bảo vệ môi trường và an toàn thực phẩm.", ans: 0 },
+                { text: "b) Việc ghi chép đầy đủ các thông tin về quá trình nuôi là yêu cầu bắt buộc theo VietGAP để truy xuất nguồn gốc.", ans: 0 },
+                { text: "c) Theo VietGAP, việc kiểm tra chất lượng giống trước khi thả là bắt buộc, nhưng sau khi thả giống không cần giám sát lại.", ans: 1 },
+                { text: "d) Người nuôi cần lập kế hoạch phòng ngừa dịch bệnh ngay từ đầu vụ nuôi, bao gồm cả quản lý thức ăn và môi trường.", ans: 0 }
+            ]
+        },
+        {
+            title: "Câu 7. Khi quan sát ao nuôi cá rô phi",
+            context: "Thấy cá có các biểu hiện như: thân cá có màu đen bơi tách đàn, bỏ ăn, xuất huyết trên da, xuất huyết mắt, lồi mắt, bơi xoay tròn hoặc bơi không có định hướng.",
+            statements: [
+                { text: "a) Các biểu hiện cho thấy cá bị bệnh lồi mắt ở giai đoạn nặng.", ans: 0 },
+                { text: "b) Nguyên nhân gây bệnh là vi khuẩn Streptococcus agalactiae.", ans: 0 },
+                { text: "c) Người nuôi cần bổ sung chế phẩm vi sinh, vitamin vào thức ăn để trị bệnh cho cá.", ans: 1 }, 
+                { text: "d) Thu toàn bộ cá trong ao, tiến hành sát khuẩn, khử trùng ao cũng như nguồn nước trước khi nuôi lứa mới.", ans: 0 }
+            ]
+        },
+        {
+            title: "Câu 8. Khi tham quan một khu trang trại nuôi tôm sú theo tiêu chuẩn VietGAP",
+            context: "Nhóm học sinh được nghe giới thiệu và tham quan các khu vực. Khi viết bài thu hoạch, các em đưa ra nhận xét:",
+            statements: [
+                { text: "a) Trong quy trình này, khi thủy sản nhiễm bệnh chỉ sử dụng các loại thuốc, hóa chất khi thật sự cần thiết.", ans: 0 },
+                { text: "b) Môi trường ao nuôi được quản lí nghiêm ngặt, đảm bảo các yếu tố như độ pH, độ kiềm, oxygen hoà tan,... ở giá trị thích hợp.", ans: 0 },
+                { text: "c) Tất cả người lao động làm việc tại cơ sở nuôi phải đủ 25 tuổi trở lên.", ans: 1 },
+                { text: "d) Việc ghi chép và lưu trữ hồ sơ giúp truy xuất nguồn gốc sản phẩm, đảm bảo an toàn thực phẩm.", ans: 0 }
+            ]
+        },
+        {
+            title: "Câu 9. Về việc điều khiển giới tính con giống",
+            context: "Hiện nay, có thể điều khiển giới tính của con giống thủy sản theo hướng có lợi cho người nuôi nhằm tạo hiệu quả tối ưu trong sản xuất.",
+            statements: [
+                { text: "a) Có thể bổ sung vào thức ăn hormone estrogen (chuyển sang cái) hoặc testosterone (chuyển sang đực).", ans: 0 },
+                { text: "b) Bổ sung các hormone giới tính vào thức ăn cho cá sẽ giúp duy trì giới tính của một số loài cá giúp đảm bảo cân bằng tỉ lệ cá bố mẹ.", ans: 0 }, 
+                { text: "c) Tất cả các loài động vật thủy sản đều có sự giống nhau giữa con cái và con đực về ngoại hình, tốc độ sinh trưởng.", ans: 1 },
+                { text: "d) Có thể ngâm hoặc tiêm hormone cho thủy sản nhằm điều khiển tỉ lệ giới tính phù hợp.", ans: 0 }
+            ]
+        },
+        {
+            title: "Câu 10. Đọc thông tin sau về công nghiệp chế biến cá tra:",
+            context: "“Trong công nghiệp chế biến cá tra, có khoảng 60% cơ thể cá không được sử dụng làm thực phẩm (đầu, mỡ, da, xương...). Những phế phụ phẩm này chứa nhiều loại protein khác nhau. Các nhà khoa học đã dùng enzyme thích hợp để thuỷ phân protein trong phế phụ phẩm cá tra để chế biến thức ăn thuỷ sản giàu lysine”.",
+            statements: [
+                { text: "a) Quá trình này giúp cải thiện hàm lượng lysine, tăng khả năng tiêu hoá, giảm thiểu chi phí sản xuất.", ans: 0 },
+                { text: "b) Việc phối trộn với enzyme, bổ sung nước sạch và ủ trong thời gian thích hợp để enzyme thuỷ phân là quan trọng nhất.", ans: 0 },
+                { text: "c) Không thể thay thế phế phụ phẩm cá tra bằng bất kì loài cá nước mặn nào khác.", ans: 1 },
+                { text: "d) Nên áp dụng quá trình này ở những nước có nền khoa học phát triển.", ans: 1 }
+            ]
+        }
+    ];
+
+    const quizContent = document.getElementById('quiz-content');
+
+    function renderSectionTitle(titleText) {
+        const titleEl = document.createElement('h2');
+        titleEl.className = 'section-title';
+        titleEl.innerText = titleText;
+        quizContent.appendChild(titleEl);
+    }
+
+    // Render logic cho Phần 1
+    function renderQuestionsPart1(questionsArray) {
+        questionsArray.forEach((question, index) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+
+            const title = document.createElement('div');
+            title.className = 'question-title';
+            title.innerText = question.q;
+            block.appendChild(title);
+
+            const grid = document.createElement('div');
+            grid.className = 'options-grid';
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+
+            question.options.forEach((optText, optIndex) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = optText;
+                
+                btn.onclick = function() {
+                    const allButtons = grid.querySelectorAll('.option-btn');
+                    allButtons.forEach(b => b.disabled = true);
+
+                    if (optIndex === question.ans) {
+                        btn.classList.add('correct');
+                        feedback.innerText = "✓ Đáp án chính xác!";
+                        feedback.style.color = "#4caf50";
+                        feedback.style.backgroundColor = "rgba(76, 175, 80, 0.1)";
+                    } else {
+                        btn.classList.add('wrong');
+                        allButtons[question.ans].classList.add('correct');
+                        feedback.innerText = "✗ Chưa chính xác! Đáp án đúng đã được hiển thị màu xanh.";
+                        feedback.style.color = "#f44336";
+                        feedback.style.backgroundColor = "rgba(244, 67, 54, 0.1)";
+                    }
+                    feedback.style.display = "block";
+                };
+                
+                grid.appendChild(btn);
+            });
+
+            block.appendChild(grid);
+            block.appendChild(feedback);
+            quizContent.appendChild(block);
+        });
+    }
+
+    // Render logic cho Phần 2
+    function renderQuestionsPart2(questionsArray) {
+        questionsArray.forEach((q, qIndex) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+
+            // Câu hỏi chính
+            const title = document.createElement('div');
+            title.className = 'question-title';
+            title.innerText = q.title;
+            block.appendChild(title);
+
+            // Bối cảnh / Đoạn văn dẫn
+            if (q.context) {
+                const contextBox = document.createElement('div');
+                contextBox.className = 'context-box';
+                contextBox.innerText = q.context;
+                block.appendChild(contextBox);
+            }
+
+            // Danh sách các ý a, b, c, d
+            q.statements.forEach((stmt, stmtIndex) => {
+                const stmtBlock = document.createElement('div');
+                stmtBlock.className = 'statement-block';
+
+                const stmtText = document.createElement('div');
+                stmtText.className = 'statement-text';
+                stmtText.innerText = stmt.text;
+                stmtBlock.appendChild(stmtText);
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = 'tf-btn-group';
+
+                const btnTrue = document.createElement('button');
+                btnTrue.className = 'option-btn tf-btn';
+                btnTrue.innerText = 'Đúng';
+                
+                const btnFalse = document.createElement('button');
+                btnFalse.className = 'option-btn tf-btn';
+                btnFalse.innerText = 'Sai';
+
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback';
+                feedback.style.marginTop = '10px';
+
+                const handleTFAnswer = (selectedIndex, correctIndex, clickedBtn, otherBtn) => {
+                    clickedBtn.disabled = true;
+                    otherBtn.disabled = true;
+
+                    if (selectedIndex === correctIndex) {
+                        clickedBtn.classList.add('correct');
+                        feedback.innerText = "✓ Chính xác!";
+                        feedback.style.color = "#4caf50";
+                        feedback.style.backgroundColor = "rgba(76, 175, 80, 0.1)";
+                    } else {
+                        clickedBtn.classList.add('wrong');
+                        otherBtn.classList.add('correct');
+                        feedback.innerText = "✗ Sai! Đáp án đúng là " + (correctIndex === 0 ? "ĐÚNG" : "SAI");
+                        feedback.style.color = "#f44336";
+                        feedback.style.backgroundColor = "rgba(244, 67, 54, 0.1)";
+                    }
+                    feedback.style.display = "block";
+                };
+
+                btnTrue.onclick = () => handleTFAnswer(0, stmt.ans, btnTrue, btnFalse);
+                btnFalse.onclick = () => handleTFAnswer(1, stmt.ans, btnFalse, btnTrue);
+
+                btnGroup.appendChild(btnTrue);
+                btnGroup.appendChild(btnFalse);
+                
+                stmtBlock.appendChild(btnGroup);
+                stmtBlock.appendChild(feedback);
+
+                block.appendChild(stmtBlock);
+            });
+
+            quizContent.appendChild(block);
+        });
+    }
+
+    // Thực thi hiển thị
+    renderSectionTitle("PHẦN I. CÂU HỎI TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN (CHỌN 1 ĐÁP ÁN)");
+    renderQuestionsPart1(questionsPart1);
+
+    renderSectionTitle("PHẦN II. CÂU HỎI TRẮC NGHIỆM ĐÚNG/SAI (MỖI Ý CHỌN ĐÚNG HOẶC SAI)");
+    renderQuestionsPart2(questionsPart2);
+
+</script>
+
+</body>
+</html>
